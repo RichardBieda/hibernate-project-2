@@ -1,0 +1,86 @@
+1762114902673|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762114985801|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115035139|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115071570|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115090999|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115118889|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115119670|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115119697|9|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|create table actor (actor_id smallint not null auto_increment, first_name varchar(255), last_name varchar(255), last_update datetime(6), primary key (actor_id)) engine=InnoDB|create table actor (actor_id smallint not null auto_increment, first_name varchar(255), last_name varchar(255), last_update datetime(6), primary key (actor_id)) engine=InnoDB
+1762115119703|5|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|create table category (category_id tinyint not null auto_increment, name varchar(255), last_update datetime(6), primary key (category_id)) engine=InnoDB|create table category (category_id tinyint not null auto_increment, name varchar(255), last_update datetime(6), primary key (category_id)) engine=InnoDB
+1762115119709|6|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|create table film (film_id smallint not null auto_increment, description text, last_update datetime(6), length smallint, rating enum('G','PG','PG-13','R','NC-17') check ((rating between 0 and 4)), release_year year, rental_duration tinyint, rental_rate decimal(38,2), replacement_cost decimal(38,2), special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes'), title varchar(255), language_id tinyint, original_language_id tinyint, primary key (film_id)) engine=InnoDB|create table film (film_id smallint not null auto_increment, description text, last_update datetime(6), length smallint, rating enum('G','PG','PG-13','R','NC-17') check ((rating between 0 and 4)), release_year year, rental_duration tinyint, rental_rate decimal(38,2), replacement_cost decimal(38,2), special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes'), title varchar(255), language_id tinyint, original_language_id tinyint, primary key (film_id)) engine=InnoDB
+1762115119716|6|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|create table language (language_id tinyint not null auto_increment, last_update datetime(6), name char, primary key (language_id)) engine=InnoDB|create table language (language_id tinyint not null auto_increment, last_update datetime(6), name char, primary key (language_id)) engine=InnoDB
+1762115119728|6|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|create table film_actor (actor_id smallint not null, film_id smallint not null, primary key (actor_id, film_id)) engine=InnoDB|create table film_actor (actor_id smallint not null, film_id smallint not null, primary key (actor_id, film_id)) engine=InnoDB
+1762115119734|5|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|create table film_category (category_id tinyint not null, film_id smallint not null, primary key (category_id, film_id)) engine=InnoDB|create table film_category (category_id tinyint not null, film_id smallint not null, primary key (category_id, film_id)) engine=InnoDB
+1762115119761|27|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film add constraint FK88s9635v5hddv7cwig75m3ne2 foreign key (language_id) references language (language_id)|alter table film add constraint FK88s9635v5hddv7cwig75m3ne2 foreign key (language_id) references language (language_id)
+1762115119785|23|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film add constraint FK2kqprbtkpsgi2voih48af3stt foreign key (original_language_id) references language (language_id)|alter table film add constraint FK2kqprbtkpsgi2voih48af3stt foreign key (original_language_id) references language (language_id)
+1762115119812|25|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film_actor add constraint FK44uk58x166xx1qd03300206nr foreign key (film_id) references film (film_id)|alter table film_actor add constraint FK44uk58x166xx1qd03300206nr foreign key (film_id) references film (film_id)
+1762115119840|28|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film_actor add constraint FKsr7lo9p4intei645cws4f9t4l foreign key (actor_id) references actor (actor_id)|alter table film_actor add constraint FKsr7lo9p4intei645cws4f9t4l foreign key (actor_id) references actor (actor_id)
+1762115119861|20|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film_category add constraint FKr4u0m4y199rhohqiy9gd46l7u foreign key (film_id) references film (film_id)|alter table film_category add constraint FKr4u0m4y199rhohqiy9gd46l7u foreign key (film_id) references film (film_id)
+1762115119887|24|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film_category add constraint FKo1ve8mjm8cxf87g7r55w53rcj foreign key (category_id) references category (category_id)|alter table film_category add constraint FKo1ve8mjm8cxf87g7r55w53rcj foreign key (category_id) references category (category_id)
+1762115151693|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115152394|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115152440|30|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')
+1762115152455|1|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`language` where 1=0|select * from `rpg`.`language` where 1=0
+1762115152457|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`language` where 1=0|select * from `rpg`.`language` where 1=0
+1762115152461|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`actor` where 1=0|select * from `rpg`.`actor` where 1=0
+1762115152462|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`film` where 1=0|select * from `rpg`.`film` where 1=0
+1762115152465|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`category` where 1=0|select * from `rpg`.`category` where 1=0
+1762115152467|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`film` where 1=0|select * from `rpg`.`film` where 1=0
+1762115171370|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115172069|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115172125|40|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')
+1762115172139|1|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`language` where 1=0|select * from `rpg`.`language` where 1=0
+1762115172141|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`language` where 1=0|select * from `rpg`.`language` where 1=0
+1762115172144|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`actor` where 1=0|select * from `rpg`.`actor` where 1=0
+1762115172145|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`film` where 1=0|select * from `rpg`.`film` where 1=0
+1762115172148|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`category` where 1=0|select * from `rpg`.`category` where 1=0
+1762115172149|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`film` where 1=0|select * from `rpg`.`film` where 1=0
+1762115200830|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115201521|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg||
+1762115201569|32|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')
+1762115201584|1|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`language` where 1=0|select * from `rpg`.`language` where 1=0
+1762115201586|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`language` where 1=0|select * from `rpg`.`language` where 1=0
+1762115201589|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`actor` where 1=0|select * from `rpg`.`actor` where 1=0
+1762115201591|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`film` where 1=0|select * from `rpg`.`film` where 1=0
+1762115201593|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`category` where 1=0|select * from `rpg`.`category` where 1=0
+1762115201594|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select * from `rpg`.`film` where 1=0|select * from `rpg`.`film` where 1=0
+1762115201906|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/rpg|select f1_0.film_id from film f1_0|select f1_0.film_id from film f1_0
+1762115875717|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762115876426|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762115876487|43|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table actor modify column first_name varchar(255)|alter table actor modify column first_name varchar(255)
+1762115876512|25|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table actor modify column last_name varchar(255)|alter table actor modify column last_name varchar(255)
+1762115876538|25|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table category modify column name varchar(255)|alter table category modify column name varchar(255)
+1762115876611|72|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table film modify column rental_rate decimal(38,2)|alter table film modify column rental_rate decimal(38,2)
+1762115876675|63|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table film modify column replacement_cost decimal(38,2)|alter table film modify column replacement_cost decimal(38,2)
+1762115876682|6|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')
+1762115876749|66|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table film modify column title varchar(255)|alter table film modify column title varchar(255)
+1762115876764|1|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`language` where 1=0|select * from `movie`.`language` where 1=0
+1762115876766|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`language` where 1=0|select * from `movie`.`language` where 1=0
+1762115876768|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`actor` where 1=0|select * from `movie`.`actor` where 1=0
+1762115876770|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`film` where 1=0|select * from `movie`.`film` where 1=0
+1762115876772|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`category` where 1=0|select * from `movie`.`category` where 1=0
+1762115876774|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`film` where 1=0|select * from `movie`.`film` where 1=0
+1762116191619|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762116192327|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762116192354|9|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')
+1762116192370|1|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`language` where 1=0|select * from `movie`.`language` where 1=0
+1762116192372|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`language` where 1=0|select * from `movie`.`language` where 1=0
+1762116192375|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`actor` where 1=0|select * from `movie`.`actor` where 1=0
+1762116192376|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`film` where 1=0|select * from `movie`.`film` where 1=0
+1762116192379|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`category` where 1=0|select * from `movie`.`category` where 1=0
+1762116192381|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`film` where 1=0|select * from `movie`.`film` where 1=0
+1762362982787|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762362983607|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762362983647|15|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')|alter table film modify column special_features set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')
+1762362983657|2|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`language` where 1=0|select * from `movie`.`language` where 1=0
+1762362983667|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`language` where 1=0|select * from `movie`.`language` where 1=0
+1762362983667|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`actor` where 1=0|select * from `movie`.`actor` where 1=0
+1762362983667|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`film` where 1=0|select * from `movie`.`film` where 1=0
+1762362983667|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`category` where 1=0|select * from `movie`.`category` where 1=0
+1762362983677|0|statement|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie|select * from `movie`.`film` where 1=0|select * from `movie`.`film` where 1=0
+1762368873093|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762368873806|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762369497782|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762369498638|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762369614122|0|rollback|connection 0|url jdbc:p6spy:mysql://localhost:3306/movie||
+1762369614952|0|commit|connection 1|url jdbc:p6spy:mysql://localhost:3306/movie||
