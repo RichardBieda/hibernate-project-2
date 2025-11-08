@@ -74,7 +74,7 @@ public class HibernateUtil {
     }
 
     private Customer createCustomer() {
-        try(Session session = sessionFactory.openSession()) {
+        try(Session session = sessionFactory.getCurrentSession()) {
             session.beginTransaction();
 
             Store store = storeDAO.getItems(0, 1).get(0);

@@ -2,7 +2,6 @@ package dao;
 
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 
 import java.util.List;
@@ -22,15 +21,10 @@ public abstract class GenericDAO<T> {
     }
 
     public List<T> getItems(int offset, int count) {
-        Transaction tx = getCurrentSession().getTransaction();
-        tx.begin();
-
         Query<T> query = getCurrentSession().createQuery("from " + clazz.getName(), clazz);
         query.setFirstResult(offset);
         query.setMaxResults(count);
-        List<T> result = query.getResultList();
-        tx.commit();
-        return result;
+        return query.getResultList();
     }
 
     public List<T> findAll() {
@@ -38,10 +32,7 @@ public abstract class GenericDAO<T> {
     }
 
     public T save(final T entity) {
-        Transaction tx = getCurrentSession().getTransaction();
-        tx.begin();
         getCurrentSession().persist(entity);
-        tx.commit();
         return entity;
     }
 
