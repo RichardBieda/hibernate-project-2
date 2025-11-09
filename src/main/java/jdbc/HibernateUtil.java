@@ -6,6 +6,13 @@ import org.hibernate.*;
 import org.hibernate.cfg.Configuration;
 import org.hibernate.cfg.Environment;
 import org.hibernate.cfg.JdbcSettings;
+
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+import java.time.LocalDateTime;
 import java.util.Properties;
 
 
@@ -102,18 +109,58 @@ public class HibernateUtil {
         }
     }
 
+    public void customerReturnInventoryToStore() {
+        try (Session session = sessionFactory.getCurrentSession()) {
+            session.beginTransaction();
+            Rental rental = rentalDAO.getAnyUnreturnedRental();
+            rental.setReturnDate(LocalDateTime.now());
+            rentalDAO.save(rental);
+            session.getTransaction().commit();
+        }
+    }
+
+    private void customerRentInventory(Customer customer) {
+        try (Session session = sessionFactory.getCurrentSession()) {
+            session.beginTransaction();
+            Film film = filmdao.getFirstAvailableFilmForRent();
+            Store store = storeDAO.getItems(0, 1).get(0);
+            Staff staff = store.getManager();
+
+            Inventory inventory = new Inventory();
+            inventory.setFilm(film);
+            inventory.setStore(store);
+            inventoryDAO.save(inventory);
+
+            Rental rental = new Rental();
+            rental.setReturnDate(LocalDateTime.now());
+            rental.setInventory(inventory);
+            rental.setCustomer(customer);
+            rental.setStaff(staff);
+            rentalDAO.save(rental);
+
+            Payment payment = new Payment();
+            payment.setCustomer(customer);
+            payment.setAmount(BigDecimal.valueOf(9.99));
+            payment.setPaymentDate(LocalDateTime.now());
+            payment.setRental(rental);
+            payment.setStaff(staff);
+            paymentDAO.save(payment);
+
+            session.getTransaction().commit();
+        }
+    }
+
     public static void main(String[] args) throws Exception {
         HibernateUtil hi = new HibernateUtil();
         Customer customer = hi.createCustomer();
+        hi.customerReturnInventoryToStore();
+        hi.customerRentInventory(customer);
         hi.close();
+
 //        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/movie", "root", ",L1u2s3i4e5");
 //        Statement st = conn.createStatement();
+//        int result = st.executeUpdate("delete from customer where customer_id > 600");
 //        ResultSet results = st.executeQuery("select film_id from film");
-//
-//        while (results.next()) {
-//            Short id = results.getShort(1);
-//            System.out.println(id);
-//        }
 //        conn.close();
     }
 

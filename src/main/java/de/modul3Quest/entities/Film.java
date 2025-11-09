@@ -27,7 +27,7 @@ public class Film {
     private String description;
 
     @Column(name = "release_year", columnDefinition = "year")
-    //TODO Converter
+    //TODO Converter probably not needed
     private Year releaseYear;
 
     @ManyToOne
@@ -51,7 +51,7 @@ public class Film {
     private BigDecimal replacementCost;
 
     @Column(name = "rating", columnDefinition = "enum('G','PG','PG-13','R','NC-17')")
-    //TODO Converter
+    @Convert(converter = RatingConverter.class)
     private FilmRating rating;
 
     @Column(name = "special_features", columnDefinition = "set('Trailers','Commentaries','Deleted Scenes','Behind the Scenes')")
