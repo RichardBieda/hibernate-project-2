@@ -8,7 +8,9 @@ import java.math.BigDecimal;
 import java.sql.Types;
 import java.time.LocalDateTime;
 import java.time.Year;
+import java.util.HashSet;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 @Entity
 @Table(schema = "movie", name = "film")
@@ -160,12 +162,25 @@ public class Film {
         this.rating = rating;
     }
 
-    public String getSpecialFeatures() {
-        return specialFeatures;
-    }
+   public Set<SpecialFeature> getSpecialFeature() {
+        if (specialFeatures == null) return null;
 
-    public void setSpecialFeatures(String specialFeatures) {
-        this.specialFeatures = specialFeatures;
+        String[] specialFeatures = this.specialFeatures.split(",");
+        if (specialFeatures.length == 0) return null;
+
+        Set<SpecialFeature> result = new HashSet<>();
+        for (String value : specialFeatures) result.add(SpecialFeature.getSpecialFeature(value));
+
+        result.remove(null);
+        return result;
+   }
+
+    public void setSpecialFeatures(Set<SpecialFeature> specialFeatures) {
+        if (specialFeatures == null) {
+            this.specialFeatures = null;
+        } else {
+            this.specialFeatures = specialFeatures.stream().map(SpecialFeature::getValue).collect(Collectors.joining(","));
+        }
     }
 
     public LocalDateTime getLastUpdate() {

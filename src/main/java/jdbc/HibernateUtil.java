@@ -8,12 +8,9 @@ import org.hibernate.cfg.Environment;
 import org.hibernate.cfg.JdbcSettings;
 
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.Statement;
 import java.time.LocalDateTime;
-import java.util.Properties;
+import java.time.Year;
+import java.util.*;
 
 
 public class HibernateUtil {
@@ -26,7 +23,7 @@ public class HibernateUtil {
     private final CityDAO cityDAO;
     private final CountryDAO countryDAO;
     private final CustomerDAO customerDAO;
-    private final FilmDAO filmdao;
+    private final FilmDAO filmDAO;
     private final FilmTextDAO filmTextDAO;
     private final InventoryDAO inventoryDAO;
     private final LanguageDAO languageDAO;
@@ -40,7 +37,7 @@ public class HibernateUtil {
         properties.setProperty(JdbcSettings.JAKARTA_JDBC_DRIVER, "com.p6spy.engine.spy.P6SpyDriver");
         properties.setProperty(JdbcSettings.JAKARTA_JDBC_URL, "jdbc:p6spy:mysql://localhost:3306/movie");
         properties.setProperty(JdbcSettings.JAKARTA_JDBC_USER, "root");
-        properties.setProperty(JdbcSettings.JAKARTA_JDBC_PASSWORD, ",L1u2s3i4e5");
+        properties.setProperty(JdbcSettings.JAKARTA_JDBC_PASSWORD, "root");
 
         properties.setProperty(Environment.DIALECT, "org.hibernate.dialect.MySQLDialect");
         properties.setProperty(Environment.HBM2DDL_AUTO, "validate");
@@ -70,7 +67,7 @@ public class HibernateUtil {
         cityDAO = new CityDAO(sessionFactory);
         countryDAO = new CountryDAO(sessionFactory);
         customerDAO = new CustomerDAO(sessionFactory);
-        filmdao = new FilmDAO(sessionFactory);
+        filmDAO = new FilmDAO(sessionFactory);
         filmTextDAO = new FilmTextDAO(sessionFactory);
         inventoryDAO = new InventoryDAO(sessionFactory);
         languageDAO = new LanguageDAO(sessionFactory);
@@ -78,6 +75,37 @@ public class HibernateUtil {
         rentalDAO = new RentalDAO(sessionFactory);
         staffDAO = new StaffDAO(sessionFactory);
         storeDAO = new StoreDAO(sessionFactory);
+    }
+
+    private void newFilmMade() {
+        try (Session session = sessionFactory.getCurrentSession()) {
+            session.beginTransaction();
+
+            Language language = languageDAO.getItems(0, 20).stream().unordered().findAny().get();
+            List<Category> categories = categoryDAO.getItems(0, 5);
+            List<Actor> actors = actorDAO.getItems(0, 15);
+            Film film = new Film();
+            film.setActors(new HashSet<>(actors));
+            film.setLanguage(language);
+            film.setOriginalLanguage(language);
+            film.setDescription("new comedy");
+            film.setTitle("Funny comedy 3");
+            film.setRating(FilmRating.NC17);
+            film.setSpecialFeatures(Set.of(SpecialFeature.TRAILERS, SpecialFeature.COMMENTARIES));
+            film.setLength((short)234);
+            film.setRentalRate(BigDecimal.ZERO);
+            film.setRentalDuration((byte)33);
+            film.setReleaseYear(Year.now());
+            filmDAO.save(film);
+
+            FilmText filmText = new FilmText();
+            filmText.setFilm(film);
+            filmText.setDescription("new comedy");
+            filmText.setTitle("Funny comedy 3");
+            filmTextDAO.save(filmText);
+
+            session.getTransaction().commit();
+        }
     }
 
     private Customer createCustomer() {
@@ -122,7 +150,7 @@ public class HibernateUtil {
     private void customerRentInventory(Customer customer) {
         try (Session session = sessionFactory.getCurrentSession()) {
             session.beginTransaction();
-            Film film = filmdao.getFirstAvailableFilmForRent();
+            Film film = filmDAO.getFirstAvailableFilmForRent();
             Store store = storeDAO.getItems(0, 1).get(0);
             Staff staff = store.getManager();
 
@@ -152,16 +180,11 @@ public class HibernateUtil {
 
     public static void main(String[] args) throws Exception {
         HibernateUtil hi = new HibernateUtil();
-        Customer customer = hi.createCustomer();
-        hi.customerReturnInventoryToStore();
-        hi.customerRentInventory(customer);
+        hi.newFilmMade();
+//        Customer customer = hi.createCustomer();
+//        hi.customerReturnInventoryToStore();
+//        hi.customerRentInventory(customer);
         hi.close();
-
-//        Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/movie", "root", ",L1u2s3i4e5");
-//        Statement st = conn.createStatement();
-//        int result = st.executeUpdate("delete from customer where customer_id > 600");
-//        ResultSet results = st.executeQuery("select film_id from film");
-//        conn.close();
     }
 
     public void close() {
