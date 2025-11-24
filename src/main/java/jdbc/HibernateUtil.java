@@ -90,6 +90,7 @@ public class HibernateUtil {
             film.setOriginalLanguage(language);
             film.setDescription("new comedy");
             film.setTitle("Funny comedy 3");
+            film.setReplacementCost(new BigDecimal("1.5"));
             film.setRating(FilmRating.NC17);
             film.setSpecialFeatures(Set.of(SpecialFeature.TRAILERS, SpecialFeature.COMMENTARIES));
             film.setLength((short)234);
